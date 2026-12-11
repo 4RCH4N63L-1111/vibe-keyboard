@@ -18,7 +18,14 @@ The new shortcuts apply only to the mini keyboard. Ctrl+Shift+V, Backspace and C
 
 ## Is this my keyboard?
 
-These keyboards are sold under several brand names. They all use the same chip, and that chip is what the script looks for. Plug yours in and run:
+This keyboard comes in two versions:
+
+- **Wireless**, which comes with a small USB wireless dongle. You plug the dongle into your computer.
+- **Wired**, which has no dongle and plugs straight in with its USB-C cable.
+
+> **This script has only been tested with the wireless version that comes with the USB dongle.** The wired version may show up with a different USB ID or device name. If it does, the script won't find it.
+
+These keyboards are sold under several brand names. The script looks for the chip inside the dongle, not for a brand. Plug in the dongle (or your wired keyboard) and run:
 
 ```bash
 grep -A1 'Vendor=4c4a Product=4155' /proc/bus/input/devices
@@ -40,7 +47,7 @@ What else identifies it:
 | Hyprland device name     | `jieli-technology-usb-composite-device-keyboard` (from `hyprctl devices`) |
 | Microphone (PipeWire)    | `alsa_input.usb-Jieli_Technology_USB_Composite_Device_<serial>-00.mono-fallback`, shown as "USB Composite Device" |
 
-If the USB ID is different, this script won't find your keyboard.
+These values come from the wireless version's dongle. If your USB ID is different, this script won't find your keyboard.
 
 ## Install
 
